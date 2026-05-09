@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Importar Planilha</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Importar Planilha</h2>
+          <p>Upload do arquivo Excel para o projeto de importação (porta 8080).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Enviar arquivo</h3>
+    <form id="formImportacao" class="form-grid">
+      <label class="full"><span>Arquivo da planilha</span><input type="file" name="file" accept=".xlsx,.xls,.csv" required /></label>
+      <div class="full actions"><button type="submit">Importar</button></div>
+    </form>
+    <div id="statusImportacao" class="status-box"></div>
+  </div>
+  <div class="card">
+    <h3>Resultado da importação</h3>
+    <div class="table-wrap"><table id="tabelaImportacao"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+const cols = [
+  {label:'Nome', value:'nome'}, {label:'Telefone', value:'telefone'}, {label:'Cidade', value:'endereco.cidade'}, {label:'Bairro', value:'endereco.bairro'}, {label:'CEP', value:'endereco.cep'}
+];
+document.getElementById('formImportacao').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const fd = new FormData(e.target);
+    const result = await fetch(endpointUrl('importacao','importacaoPlanilha'), { method:'POST', body: fd });
+    const data = await result.json();
+    if (!result.ok) throw new Error(JSON.stringify(data));
+    renderTable('tabelaImportacao', cols, data);
+    showStatus('statusImportacao','success','Importação realizada com sucesso.');
+  } catch(err) {
+    showStatus('statusImportacao','error', err.message);
+  }
+});
+</script>
+<script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+</html>

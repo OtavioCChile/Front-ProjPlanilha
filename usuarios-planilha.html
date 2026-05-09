@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuários Planilha</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Usuários Planilha</h2>
+          <p>Cadastro e consulta no projeto de planilhas (porta 8084).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+
+      <section class="grid-stacked">
+        <div class="card">
+          <h3>Novo usuário de planilha</h3>
+          <form id="formUsuarioPlanilha" class="form-grid">
+            <label><span>Nome</span><input name="nome" required /></label>
+            <label><span>Telefone</span><input name="telefone" required /></label>
+            <label><span>Logradouro</span><input name="logradouro" required /></label>
+            <label><span>Cidade</span><input name="cidade" required /></label>
+            <label><span>Número</span><input name="numero" required /></label>
+            <label><span>CEP</span><input name="cep" required /></label>
+            <label class="full"><span>Bairro</span><input name="bairro" required /></label>
+            <div class="full actions"><button type="submit">Salvar usuário do módulo planilha</button></div>
+          </form>
+          <div id="statusUsuarioPlanilha" class="status-box"></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <h3>Consulta</h3>
+            <div class="actions"><input id="searchUsuariosPlanilha" class="search-box" placeholder="Buscar" /><button
+                id="btnCarregarUsuariosPlanilha" type="button" class="secondary">Atualizar</button></div>
+          </div>
+          <div class="table-wrap">
+            <table id="tabelaUsuariosPlanilha">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <script src="assets/js/config.js"></script>
+      <script src="assets/js/common.js"></script>
+      <script>
+        let cache = [];
+        bindJsonSubmit('formUsuarioPlanilha', 'statusUsuarioPlanilha', endpointUrl('planilha', 'usuariosPlanilha'), (fd) => ({
+          nome: fd.get('nome'), telefone: fd.get('telefone'), endereco: { logradouro: fd.get('logradouro'), cidade: fd.get('cidade'), numero: fd.get('numero'), cep: fd.get('cep'), bairro: fd.get('bairro') }
+        }), 'Usuário do módulo planilha salvo.');
+        const cols = [
+          { label: 'ID', value: 'id' }, { label: 'Nome', value: 'nome' }, { label: 'Telefone', value: 'telefone' }, { label: 'Cidade', value: 'endereco.cidade' }, { label: 'Bairro', value: 'endereco.bairro' }
+        ];
+        function render(items) { renderTable('tabelaUsuariosPlanilha', cols, items); }
+        async function load() { try { cache = await request(endpointUrl('planilha', 'usuariosPlanilha')); render(cache); } catch (e) { showStatus('statusUsuarioPlanilha', 'error', e.message); } }
+        document.getElementById('btnCarregarUsuariosPlanilha').addEventListener('click', load);
+        attachSearch('searchUsuariosPlanilha', () => cache, render);
+        load();
+      </script>
+      <script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scores de Comparação</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Scores de Comparação</h2>
+          <p>Cadastro via formulário e consulta no projeto de planilhas (porta 8084).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Novo score</h3>
+    <form id="formScore" class="form-grid">
+      <label><span>ID</span><input name="id" /></label>
+      <label><span>Descrição</span><input name="descricao" required /></label>
+      <label class="full"><span>Score</span><input type="number" name="score" required /></label>
+      <div class="full actions"><button type="submit">Salvar score</button></div>
+    </form>
+    <div id="statusScore" class="status-box"></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <h3>Consulta de scores</h3>
+      <div class="actions"><input id="searchScores" class="search-box" placeholder="Buscar" /><button id="btnCarregarScores" type="button" class="secondary">Atualizar</button></div>
+    </div>
+    <div class="table-wrap"><table id="tabelaScores"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+let cache = [];
+bindFormUrlencodedSubmit('formScore', 'statusScore', endpointUrl('planilha','scores'), (fd) => Object.fromEntries(fd.entries()), 'Score salvo com sucesso.');
+const cols = [{label:'ID', value:'id'}, {label:'Descrição', value:'descricao'}, {label:'Score', value:'score'}];
+function render(items){ renderTable('tabelaScores', cols, items); }
+async function load(){ try { cache = await request(endpointUrl('planilha','scores')); render(cache); } catch(e){ showStatus('statusScore','error',e.message); } }
+document.getElementById('btnCarregarScores').addEventListener('click', load);
+attachSearch('searchScores', () => cache, render);
+load();
+</script>
+<script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+</html>

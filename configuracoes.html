@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Configurações</h2>
+          <p>Portas e endpoints usados pelo frontend.</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Bases das APIs</h3>
+    <div class="code-box"><pre data-api-config></pre></div>
+    <p class="helper">Edite este objeto em <strong>assets/js/config.js</strong> se mudar alguma porta.</p>
+  </div>
+  <div class="card">
+    <h3>Resumo técnico</h3>
+    <ul>
+      <li>8081 → controllers de <strong>usuário</strong> e <strong>endereço</strong></li>
+      <li>8080 → controller de <strong>importação</strong></li>
+      <li>8084 → controllers de <strong>usuário_planilha</strong>, <strong>planilha</strong>, <strong>score</strong>, <strong>comparação</strong> e <strong>histórico</strong></li>
+    </ul>
+    <p class="helper">O frontend usa JSON apenas onde a controller possui <code>@RequestBody</code>. Nos demais POSTs, envia como formulário.</p>
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>loadSidebar();</script>
+</body>
+</html>

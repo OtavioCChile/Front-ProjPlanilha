@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparações</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Comparações</h2>
+          <p>Cadastro via formulário e consulta no projeto de planilhas (porta 8084).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Nova comparação</h3>
+    <form id="formComparacao" class="form-grid">
+      <label><span>ID</span><input name="id" /></label>
+      <label><span>Descrição</span><input name="descricao" required /></label>
+      <label><span>Status</span><select name="status"><option value="true">Ativo</option><option value="false">Inativo</option></select></label>
+      <label><span>Data</span><input name="data" placeholder="2026-04-16" /></label>
+      <label><span>ID Planilha Inicial</span><input name="planilhaInicial.id" /></label>
+      <label><span>Nome Planilha Inicial</span><input name="planilhaInicial.nomePlanilha" /></label>
+      <label><span>ID Planilha Comparação</span><input name="planilhaComparacao.id" /></label>
+      <label><span>Nome Planilha Comparação</span><input name="planilhaComparacao.nomePlanilha" /></label>
+      <label><span>ID Score</span><input name="scoreComparacao.id" /></label>
+      <label><span>Descrição Score</span><input name="scoreComparacao.descricao" /></label>
+      <div class="full actions"><button type="submit">Salvar comparação</button></div>
+    </form>
+    <div id="statusComparacao" class="status-box"></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <h3>Consulta de comparações</h3>
+      <div class="actions"><input id="searchComparacoes" class="search-box" placeholder="Buscar" /><button id="btnCarregarComparacoes" type="button" class="secondary">Atualizar</button></div>
+    </div>
+    <div class="table-wrap"><table id="tabelaComparacoes"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+let cache = [];
+bindFormUrlencodedSubmit('formComparacao', 'statusComparacao', endpointUrl('planilha','comparacoes'), (fd) => Object.fromEntries(fd.entries()), 'Comparação salva com sucesso.');
+const cols = [
+  {label:'ID', value:'id'}, {label:'Descrição', value:'descricao'}, {label:'Planilha Inicial', value:'planilhaInicial.nomePlanilha'}, {label:'Planilha Comparação', value:'planilhaComparacao.nomePlanilha'}, {label:'Score', value:'scoreComparacao.descricao'}, {label:'Data', value:'data'}, {label:'Status', value:(i)=> i.status ? 'Ativo' : 'Inativo'}
+];
+function render(items){ renderTable('tabelaComparacoes', cols, items); }
+async function load(){ try { cache = await request(endpointUrl('planilha','comparacoes')); render(cache); } catch(e){ showStatus('statusComparacao','error',e.message); } }
+document.getElementById('btnCarregarComparacoes').addEventListener('click', load);
+attachSearch('searchComparacoes', () => cache, render);
+load();
+</script>
+<script>loadSidebar();</script>
+
+    </main>
+  </div>
+</body>
+</html>

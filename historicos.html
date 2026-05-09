@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Históricos</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Históricos</h2>
+          <p>Cadastro via formulário e consulta no projeto de planilhas (porta 8084).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Novo histórico</h3>
+    <form id="formHistorico" class="form-grid">
+      <label><span>ID</span><input name="id" /></label>
+      <label><span>Data</span><input name="data" placeholder="2026-04-16" /></label>
+      <label><span>ID comparação</span><input name="comparacaoPlanilha.id" /></label>
+      <label><span>Descrição comparação</span><input name="comparacaoPlanilha.descricao" /></label>
+      <div class="full actions"><button type="submit">Salvar histórico</button></div>
+    </form>
+    <div id="statusHistorico" class="status-box"></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <h3>Consulta de históricos</h3>
+      <div class="actions"><input id="searchHistoricos" class="search-box" placeholder="Buscar" /><button id="btnCarregarHistoricos" type="button" class="secondary">Atualizar</button></div>
+    </div>
+    <div class="table-wrap"><table id="tabelaHistoricos"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+let cache = [];
+bindFormUrlencodedSubmit('formHistorico', 'statusHistorico', endpointUrl('planilha','historicos'), (fd) => Object.fromEntries(fd.entries()), 'Histórico salvo com sucesso.');
+const cols = [{label:'ID', value:'id'}, {label:'Data', value:'data'}, {label:'Comparação', value:'comparacaoPlanilha.descricao'}];
+function render(items){ renderTable('tabelaHistoricos', cols, items); }
+async function load(){ try { cache = await request(endpointUrl('planilha','historicos')); render(cache); } catch(e){ showStatus('statusHistorico','error',e.message); } }
+document.getElementById('btnCarregarHistoricos').addEventListener('click', load);
+attachSearch('searchHistoricos', () => cache, render);
+load();
+</script>
+<script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+</html>

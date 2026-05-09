@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuários</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Usuários</h2>
+          <p>Cadastro e consulta no projeto de usuários (porta 8081).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+      <section class="grid-stacked">
+        
+        <div class="card">
+          <h3>Novo usuário</h3>
+          <form id="formUsuario" class="form-grid">
+            <label><span>Nome</span><input name="nome" required /></label>
+            <label><span>Telefone</span><input name="telefone" required /></label>
+            <label><span>Logradouro</span><input name="logradouro" required /></label>
+            <label><span>Cidade</span><input name="cidade" required /></label>
+            <label><span>Número</span><input name="numero" required /></label>
+            <label><span>CEP</span><input name="cep" required /></label>
+            <label class="full"><span>Bairro</span><input name="bairro" required /></label>
+            <div class="full actions"><button type="submit">Salvar usuário</button></div>
+          </form>
+          <div id="statusUsuario" class="status-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <h3>Consulta de usuários</h3>
+            <div class="actions">
+              <input id="searchUsuarios" class="search-box" placeholder="Buscar na tabela" />
+              <button id="btnCarregarUsuarios" type="button" class="secondary">Atualizar lista</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="tabelaUsuarios">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        
+      </section>
+
+      <script src="assets/js/config.js"></script>
+      <script src="assets/js/common.js"></script>
+      <script>
+        let usuariosCache = [];
+        
+        bindJsonSubmit('formUsuario', 'statusUsuario', endpointUrl('cadastro','usuarios'), (fd) => ({
+          nome: fd.get('nome'),
+          telefone: fd.get('telefone'),
+          endereco: {
+            logradouro: fd.get('logradouro'),
+            cidade: fd.get('cidade'),
+            numero: fd.get('numero'),
+            cep: fd.get('cep'),
+            bairro: fd.get('bairro')
+          }
+        }), 'Usuário salvo com sucesso.');
+        
+        const cols = [
+          {label:'ID', value:'id'},
+          {label:'Nome', value:'nome'},
+          {label:'Telefone', value:'telefone'},
+          {label:'Cidade', value:'endereco.cidade'},
+          {label:'Bairro', value:'endereco.bairro'},
+          {label:'CEP', value:'endereco.cep'}
+        ];
+        
+        function render(items){ 
+            renderTable('tabelaUsuarios', cols, items); 
+        }
+        
+        async function load(){ 
+            try { 
+                usuariosCache = await request(endpointUrl('cadastro','usuarios')); 
+                render(usuariosCache); 
+            } catch(e){ 
+                showStatus('statusUsuario','error',e.message); 
+            } 
+        }
+        
+        document.getElementById('btnCarregarUsuarios').addEventListener('click', load);
+        attachSearch('searchUsuarios', () => usuariosCache, render);
+        
+        load();
+      </script>
+      <script>loadSidebar();</script>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planilhas</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Planilhas</h2>
+          <p>Cadastro via formulário e consulta no projeto de planilhas (porta 8084).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Nova planilha</h3>
+    <form id="formPlanilha" class="form-grid">
+      <label><span>ID</span><input name="id" /></label>
+      <label><span>Nome da planilha</span><input name="nomePlanilha" required /></label>
+      <label><span>Tamanho do arquivo</span><input type="number" step="0.01" name="tamanhoArquivo" required /></label>
+      <label><span>Qtd. linhas</span><input type="number" name="qtdLinhas" required /></label>
+      <label><span>Qtd. colunas</span><input type="number" name="qtdColunas" required /></label>
+      <label><span>Status</span><select name="status"><option value="true">Ativa</option><option value="false">Inativa</option></select></label>
+      <label><span>ID usuário cadastro</span><input name="usuarioCadastro.id" /></label>
+      <label><span>Nome usuário cadastro</span><input name="usuarioCadastro.nome" /></label>
+      <label><span>Telefone usuário</span><input name="usuarioCadastro.telefone" /></label>
+      <label><span>Cidade usuário</span><input name="usuarioCadastro.endereco.cidade" /></label>
+      <div class="full actions"><button type="submit">Salvar planilha</button></div>
+    </form>
+    <div id="statusPlanilha" class="status-box"></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <h3>Consulta de planilhas</h3>
+      <div class="actions"><input id="searchPlanilhas" class="search-box" placeholder="Buscar" /><button id="btnCarregarPlanilhas" type="button" class="secondary">Atualizar</button></div>
+    </div>
+    <div class="table-wrap"><table id="tabelaPlanilhas"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+let cache = [];
+bindFormUrlencodedSubmit('formPlanilha', 'statusPlanilha', endpointUrl('planilha','planilhas'), (fd) => Object.fromEntries(fd.entries()), 'Planilha salva com sucesso.');
+const cols = [
+  {label:'ID', value:'id'}, {label:'Nome', value:'nomePlanilha'}, {label:'Tamanho', value:'tamanhoArquivo'}, {label:'Linhas', value:'qtdLinhas'}, {label:'Colunas', value:'qtdColunas'}, {label:'Usuário', value:'usuarioCadastro.nome'}, {label:'Status', value:(i)=> i.status ? 'Ativa' : 'Inativa'}
+];
+function render(items){ renderTable('tabelaPlanilhas', cols, items); }
+async function load(){ try { cache = await request(endpointUrl('planilha','planilhas')); render(cache); } catch(e){ showStatus('statusPlanilha','error',e.message); } }
+document.getElementById('btnCarregarPlanilhas').addEventListener('click', load);
+attachSearch('searchPlanilhas', () => cache, render);
+load();
+</script>
+<script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+</html>

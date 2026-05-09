@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Resumo das integrações com os 3 projetos backend.</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid">
+  <div class="card">
+    <div class="kpi-grid">
+      <div class="kpi"><span>Projeto Cadastro</span><strong>8081</strong><div class="small">/usuario, /endereco</div></div>
+      <div class="kpi"><span>Projeto Importação</span><strong>8080</strong><div class="small">/import_planilha</div></div>
+      <div class="kpi"><span>Projeto Planilha</span><strong>8084</strong><div class="small">5 endpoints ativos</div></div>
+      <div class="kpi"><span>Total mapeado</span><strong>8</strong><div class="small">Todos os endpoints das controllers</div></div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Cadastro</h3><p>Usuários e endereços enviados em JSON para o projeto <strong>8081</strong>.</p><div class="inline-list"><span class="tag">POST /usuario</span><span class="tag">GET /usuario</span><span class="tag">POST /endereco</span><span class="tag">GET /endereco</span></div></div>
+    <div class="card"><h3>Importação</h3><p>Upload de arquivo com <code>multipart/form-data</code> no projeto <strong>8080</strong>.</p><div class="inline-list"><span class="tag">POST /import_planilha</span></div></div>
+    <div class="card"><h3>Planilhas</h3><p>Módulo em <strong>8084</strong> com partes em JSON e partes em formulário urlencoded.</p><div class="inline-list"><span class="tag">/usuario_planilha</span><span class="tag">/planilha</span><span class="tag">/scorecomparacao</span><span class="tag">/comparacaoplanilha</span><span class="tag">/historicocomparacaoservice</span></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>URLs configuradas</h3></div>
+    <div class="code-box"><pre data-api-config></pre></div>
+    <p class="helper">Essas URLs ficam centralizadas em <strong>assets/js/config.js</strong>.</p>
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>loadSidebar();</script>
+</body>
+</html>

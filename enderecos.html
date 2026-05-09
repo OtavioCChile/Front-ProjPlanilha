@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endereços</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>Endereços</h2>
+          <p>Cadastro e consulta no projeto de usuários (porta 8081).</p>
+        </div>
+        <div class="badge">Frontend alinhado às controllers reais</div>
+      </div>
+      
+<section class="grid-stacked">
+  <div class="card">
+    <h3>Novo endereço</h3>
+    <form id="formEndereco" class="form-grid">
+      <label><span>Logradouro</span><input name="logradouro" required /></label>
+      <label><span>Cidade</span><input name="cidade" required /></label>
+      <label><span>Número</span><input name="numero" required /></label>
+      <label><span>CEP</span><input name="cep" required /></label>
+      <label class="full"><span>Bairro</span><input name="bairro" required /></label>
+      <div class="full actions"><button type="submit">Salvar endereço</button></div>
+    </form>
+    <div id="statusEndereco" class="status-box"></div>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <h3>Consulta de endereços</h3>
+      <div class="actions">
+        <input id="searchEnderecos" class="search-box" placeholder="Buscar endereço" />
+        <button id="btnCarregarEnderecos" type="button" class="secondary">Atualizar lista</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table id="tabelaEnderecos"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+<script>
+let cache = [];
+bindJsonSubmit('formEndereco', 'statusEndereco', endpointUrl('cadastro','enderecos'), (fd) => ({
+  logradouro: fd.get('logradouro'), cidade: fd.get('cidade'), numero: fd.get('numero'), cep: fd.get('cep'), bairro: fd.get('bairro')
+}), 'Endereço salvo com sucesso.');
+const cols = [
+  {label:'ID', value:'id'}, {label:'Logradouro', value:'logradouro'}, {label:'Cidade', value:'cidade'}, {label:'Número', value:'numero'}, {label:'CEP', value:'cep'}, {label:'Bairro', value:'bairro'}
+];
+function render(items){ renderTable('tabelaEnderecos', cols, items); }
+async function load(){ try { cache = await request(endpointUrl('cadastro','enderecos')); render(cache); } catch(e){ showStatus('statusEndereco','error',e.message); } }
+document.getElementById('btnCarregarEnderecos').addEventListener('click', load);
+attachSearch('searchEnderecos', () => cache, render);
+load();
+</script>
+<script>loadSidebar();</script>
+    </main>
+  </div>
+</body>
+</html>
